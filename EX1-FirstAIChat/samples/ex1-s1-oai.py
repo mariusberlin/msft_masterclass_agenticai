@@ -76,7 +76,7 @@ response = client.chat.completions.create(
         },
         {
             "role": "user",
-            "content": "We're in a great IBM Event in Barcelona. In my free time, what should I see?",
+            "content": "We're in a great IBM Event in Cairo. In my free time, what should I see?",
         }
     ]
 )

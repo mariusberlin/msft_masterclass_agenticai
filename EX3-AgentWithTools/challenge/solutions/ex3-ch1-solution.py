@@ -34,7 +34,7 @@ def fetch_weather(location: str, include_forecast: bool = False) -> str:
         "London": {"temp": "12°C", "condition": "Rainy", "humidity": "80%", "wind": "8 km/h SW"},
         "Tokyo": {"temp": "22°C", "condition": "Sunny", "humidity": "55%", "wind": "6 km/h E"},
         "Sydney": {"temp": "25°C", "condition": "Partly Cloudy", "humidity": "60%", "wind": "15 km/h SE"},
-        "Barcelona": {"temp": "25°C", "condition": "Sunny", "humidity": "45%", "wind": "10 km/h E"},
+        "Cairo": {"temp": "25°C", "condition": "Sunny", "humidity": "45%", "wind": "10 km/h E"},
         "Madrid": {"temp": "22°C", "condition": "Cloudy", "humidity": "50%", "wind": "7 km/h N"},
         "Frankfurt": {"temp": "16°C", "condition": "Rainy", "humidity": "75%", "wind": "9 km/h W"},
         "Paris": {"temp": "19°C", "condition": "Overcast", "humidity": "70%", "wind": "11 km/h NW"},
@@ -47,7 +47,7 @@ def fetch_weather(location: str, include_forecast: bool = False) -> str:
         "London": ["14°C Overcast", "11°C Rainy", "15°C Cloudy"],
         "Tokyo": ["24°C Sunny", "23°C Partly Cloudy", "25°C Sunny"],
         "Sydney": ["27°C Sunny", "24°C Cloudy", "26°C Partly Cloudy"],
-        "Barcelona": ["27°C Sunny", "26°C Sunny", "24°C Partly Cloudy"]
+        "Cairo": ["27°C Sunny", "26°C Sunny", "24°C Partly Cloudy"]
     }
     
     current_weather = weather_database.get(location, {
@@ -427,7 +427,7 @@ with project_client:
     
     # Test individual functions to show they work
     print("\n🌤️ Weather Test:")
-    print(fetch_weather("Barcelona", True))
+    print(fetch_weather("Cairo", True))
     
     print("\n⏰ Time Test:")
     print(get_current_time("CET"))

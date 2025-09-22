@@ -27,7 +27,7 @@ def fetch_weather(location: str) -> str:
     :return: Weather information as a JSON string.
     """
     # Mock weather data for demonstration purposes
-    mock_weather_data = {"Barcelona": "Sunny, 25°C", "Madrid": "Cloudy, 22°C", "Frankfurt": "Rainy, 16°C"}
+    mock_weather_data = {"Cairo": "Sunny, 25°C", "Madrid": "Cloudy, 22°C", "Frankfurt": "Rainy, 16°C"}
     weather = mock_weather_data.get(location, "Weather data not available for this location.")
     return json.dumps({"weather": weather})
 
@@ -62,7 +62,7 @@ with project_client:
     message = project_client.agents.messages.create(
         thread_id=thread.id,
         role="user",
-        content="Hello, send an email with the datetime and weather information in Barcelona?",
+        content="Hello, send an email with the datetime and weather information in Cairo?",
     )
     print(f"Created message, ID: {message['id']}")
 
@@ -74,6 +74,15 @@ with project_client:
     while run.status in ["queued", "in_progress", "requires_action"]:
         time.sleep(1)
         run = project_client.agents.runs.get(thread_id=thread.id, run_id=run.id)
+
+        if run.status == "requires_action":
+            tool_calls = run.required_action.submit_tool_outputs.tool_calls
+            tool_outputs = []
+            for tool_call in tool_calls:
+                if tool_call.function.name == "fetch_weather":
+                    output = fetch_weather("Cairo")
+                    tool_outputs.append({"tool_call_id": tool_call.id, "output": output})
+            project_client.agents.runs.submit_tool_outputs(thread_id=thread.id, run_id=run.id, tool_outputs=tool_outputs)
 
     print(f"Run completed with status: {run.status}")
 

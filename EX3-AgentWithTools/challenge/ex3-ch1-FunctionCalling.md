@@ -149,7 +149,7 @@ weather_database = {
     "London": {"temp": "12°C", "condition": "Rainy", "humidity": "80%"},
     "Tokyo": {"temp": "22°C", "condition": "Sunny", "humidity": "55%"},
     "Sydney": {"temp": "25°C", "condition": "Partly Cloudy", "humidity": "60%"},
-    "Barcelona": {"temp": "25°C", "condition": "Sunny", "humidity": "45%"}
+    "Cairo": {"temp": "25°C", "condition": "Sunny", "humidity": "45%"}
 }
 
 # Timezone Mappings
@@ -223,7 +223,7 @@ def get_random_content(content_type: str) -> str:
 
 - "Add a task to 'Buy groceries', then tell me what time it is in London"
 - "Generate a strong password and create a random joke"
-- "What's the weather in Barcelona, add a task 'Check weather app', and give me a random fact"
+- "What's the weather in Cairo, add a task 'Check weather app', and give me a random fact"
 - "List all my tasks and create a password for my new account"
 
 </details>

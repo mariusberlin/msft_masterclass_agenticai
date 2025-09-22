@@ -14,7 +14,7 @@ Welcome to our intelligent chat assistant! This application demonstrates how to 
 Simply type your message in the chat box below and press Enter. The AI assistant will respond to your questions and help you with various topics.
 
 **Try asking something like:**
-- "What should I see in Barcelona during my free time?"
+- "What should I see in Cairo during my free time?"
 - "Tell me about IBM's latest innovations"
 - "How can AI help in business transformation?"
 
